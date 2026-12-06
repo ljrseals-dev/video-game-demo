@@ -10,7 +10,7 @@ import time
 
 def main():
     print("=" * 60)
-    print("ARBITER // ALL-STAR TIER")
+    print("ARBITER // ARBITER★ (ALL-STAR)")
     print("Max search / converged policy · Zero noise · Full strength")
     print("=" * 60)
 

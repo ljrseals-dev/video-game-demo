@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.venv/
+venv/
+.env
+
+# Experiment artifacts
+04_experiments/runs/
+*.log
+*.ckpt
+*.pt
+*.pth
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+.pytest_cache/
+.coverage
+htmlcov/

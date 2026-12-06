@@ -1,4 +1,4 @@
-# ARBITER
+# video-game-demo — ARBITER
 
 **Autonomous Logic-Driven Game Agents**  
 Research repository & stakeholder demo for mathematical / learned agents that play video games without human input, with tunable difficulty tiers (Novice → Hard → Expert → All-Star).
@@ -7,63 +7,78 @@ Research repository & stakeholder demo for mathematical / learned agents that pl
 
 ## Short Answer
 
-You are **not** limited to record-and-playback. For many games you can build a mathematical or logic-driven autonomous agent that plays without human input — and you can tune it across difficulty tiers. The key is choosing the right approach for your game’s state space, and being honest about what “perfect” actually means for your title.
+You are **not** limited to record-and-playback (TAPE). For many games you can build a mathematical or logic-driven autonomous agent that plays without human input — and you can tune it across difficulty tiers. The key is choosing the right approach for your game’s state space, and being honest about what “perfect” actually means for your title.
 
 ---
 
 ## Repository Structure
 
 ```
-README.md
+video-game-demo/
+├── README.md
+├── LICENSE
+├── .gitignore
+├── Makefile                          # one-command demo + bench
+│
 ├── 01_problem_statement/
 │   ├── game_description.md
 │   ├── what_is_perfect_play.md
 │   └── difficulty_tiers.md
+│
 ├── 02_approaches/
-│   ├── record_and_playback/       # baseline: scripted demo
-│   ├── search_based/              # minimax, MCTS, hybrid
-│   ├── reinforcement_learning/    # self-play, policy gradient, DQN
-│   └── hybrid/                    # search + learned evaluation
+│   ├── record_and_playback/          # TAPE baseline
+│   ├── search_based/                 # ARBITER core: MCTS / minimax / hybrid
+│   ├── reinforcement_learning/
+│   └── hybrid/
+│
 ├── 03_difficulty_scaling/
 │   ├── parameterized_search/
 │   ├── dynamic_difficulty/
 │   └── behavioral_stylization/
+│
 ├── 04_experiments/
 │   ├── benchmark_results.csv
 │   ├── human_evaluation.md
-│   └── reproducibility.md
+│   ├── reproducibility.md
+│   └── runs/                         # generated artifacts (gitignored)
+│
 ├── 05_demo/
-│   ├── run_all_star.py
-│   ├── run_novice.py
-│   └── record_replay_baseline.py
+│   ├── run_novice.py                 # ARBITER-N
+│   ├── run_all_star.py               # ARBITER★
+│   └── record_replay_baseline.py     # TAPE
+│
 ├── 06_references/
 │   └── annotated_bibliography.md
-└── docs/
-    └── Arbiter_Autonomous_Game_Demo.pptx   # Stakeholder briefing deck
-└── brute_genius/                          # Full Python package
+│
+├── docs/
+│   └── Arbiter_Autonomous_Game_Demo.pptx
+│
+└── arbiter/                          # installable Python package
     ├── pyproject.toml
-    ├── brute_genius/                      # env, search, agents, equilibrium, …
+    ├── arbiter/
+    │   ├── env/ · search/ · agents/ · equilibrium/
+    │   ├── belief/ · difficulty/ · train/ · eval/
     ├── experiments/
     └── tests/
 ```
 
 ---
 
-## Quick Start (Demo)
+## Quick Start
 
 ```bash
-# High-level stubs
-python 05_demo/run_novice.py
-python 05_demo/run_all_star.py
-python 05_demo/record_replay_baseline.py
+# One-command demos
+make demo-novice
+make demo-allstar
+make demo-tape
+make test
+make bench
 
-# Full implementation package (brute_genius)
-cd brute_genius
-pip install -e .
-python -m brute_genius.agents.mcts_agent --tier novice
-python -m brute_genius.agents.mcts_agent --tier all_star
-python -m brute_genius.agents.record_playback
-pytest tests/ -q
+# Or manually
+cd arbiter && pip install -e .
+python -m arbiter.agents.mcts_agent --tier all_star
+python -m arbiter.agents.record_playback
+pytest arbiter/tests/ -q
 ```
 
 ---
@@ -71,13 +86,13 @@ pytest tests/ -q
 ## Core Claims
 
 1. **Two fundamentally different demos**  
-   - Record-and-playback = fixed input trace (brittle, not deciding).  
-   - Logic-driven agent = observes state/pixels and selects actions in real time.
+   - **TAPE** (record-and-playback) = fixed input trace (brittle, not deciding).  
+   - **ARBITER** = observes state/pixels and selects actions in real time.
 
 2. **“Perfect play” is context-dependent**  
    - Tractable discrete games → provable optimality (minimax / solvers).  
    - Imperfect-information games → Nash equilibrium (e.g. DeepNash).  
-   - Large real-time games → strong learned policy measured by win rate / human benchmarks (e.g. AlphaStar).
+   - Large real-time games → strong learned policy measured by win rate / human benchmarks.
 
 3. **Difficulty is a first-class design problem**  
    - Parameterized search strength (depth, rollouts, noise).  
@@ -85,7 +100,7 @@ pytest tests/ -q
    - Behavioral stylization (human-like weaknesses / skill-matched policies).
 
 4. **Baseline comparison is mandatory**  
-   Always include a record-and-playback agent so stakeholders can see the difference between “replaying a tape” and “actually thinking.”
+   Always include a TAPE agent so stakeholders can see the difference between “replaying a tape” and “actually thinking.”
 
 ---
 
@@ -99,4 +114,4 @@ That is the correct scientific framing and should be stated clearly in every res
 
 ## License
 
-Research prototype. See individual approach folders for any third-party code licenses.
+MIT — see [LICENSE](LICENSE).

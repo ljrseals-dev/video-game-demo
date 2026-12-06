@@ -24,7 +24,7 @@ TRACE = [
 
 def main():
     print("=" * 60)
-    print("ARBITER // RECORD-AND-PLAYBACK BASELINE")
+    print("ARBITER // TAPE (RECORD-AND-PLAYBACK)")
     print("Fixed input trace — not deciding, only replaying")
     print("=" * 60)
 

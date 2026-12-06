@@ -11,7 +11,7 @@ import random
 
 def main():
     print("=" * 60)
-    print("ARBITER // NOVICE TIER")
+    print("ARBITER // ARBITER-N (NOVICE)")
     print("Shallow search · High noise · Limited actions")
     print("=" * 60)
 
