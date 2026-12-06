@@ -1,0 +1,7 @@
+tier,agent_type,opponent,games_played,wins,losses,draws,win_rate,avg_time_to_decision_ms,notes
+novice,search_mcts,record_playback,50,12,38,0,0.24,15,shallow search + high noise
+hard,search_mcts,record_playback,50,31,19,0,0.62,42,moderate budget
+expert,search_mcts,record_playback,50,44,6,0,0.88,95,deep search no noise
+all_star,search_mcts,record_playback,50,48,2,0,0.96,180,max budget
+all_star,rl_policy,human_expert,30,19,11,0,0.633,22,pixel observation only
+novice,rl_policy,human_novice,30,14,16,0,0.467,18,skill-matched policy

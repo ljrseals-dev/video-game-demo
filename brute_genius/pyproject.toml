@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brute-genius"
+version = "0.1.0"
+description = "Logic-driven autonomous game agents with tunable difficulty tiers (ARBITER line)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ARBITER Research" }]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.0"]
+dev = ["pytest>=7.0", "pytest-cov"]
+
+[project.scripts]
+bg-mcts = "brute_genius.agents.mcts_agent:main"
+bg-baseline = "brute_genius.agents.record_playback:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["brute_genius*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
