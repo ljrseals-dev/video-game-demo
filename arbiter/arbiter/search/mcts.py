@@ -96,9 +96,8 @@ class MCTS:
         if env.is_terminal():
             outcome = env.outcome()
             assert outcome is not None
-            # value from the perspective of the player who just moved
-            # (i.e. the opponent of current_player)
-            return -float(outcome[env.current_player()])
+            # value from the perspective of the player to move
+            return float(outcome[env.current_player()])  # player-to-move view, like _expand
 
         if not node.is_expanded:
             return self._expand(node, env)

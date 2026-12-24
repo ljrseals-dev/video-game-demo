@@ -1,27 +1,10 @@
 #!/usr/bin/env python3
-"""
-ARBITER Demo — All-Star tier
+"""Run the real all_star-tier MCTS agent on ToyDuel (it plays both sides)."""
+import sys
+from pathlib import Path
 
-Maximum search budget / converged policy, no execution noise, DDA disabled.
-This is the fixed reference bot for benchmarking.
-"""
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "arbiter"))
+from arbiter.agents.mcts_agent import main
 
-import time
-
-def main():
-    print("=" * 60)
-    print("ARBITER // ARBITER★ (ALL-STAR)")
-    print("Max search / converged policy · Zero noise · Full strength")
-    print("=" * 60)
-
-    # Placeholder loop — replace with real high-strength agent
-    for step in range(10):
-        # Simulate a strong, deterministic-style decision
-        action = "optimal_action"  # placeholder
-        print(f"[step {step:02d}] action={action}  (no noise, full evaluation)")
-        time.sleep(0.08)
-
-    print("\nAll-Star demo finished. This configuration is the benchmark reference.")
-
-if __name__ == "__main__":
-    main()
+sys.argv = [sys.argv[0], "--tier", "all_star"]
+main()
